@@ -6,6 +6,7 @@ from langgraph.types import Send, interrupt
 
 from .config import (BATCH_SIZE, DEFAULT_COUNTRY, MAX_BROADEN_RETRIES, MAX_CLARIFY_ROUNDS,
                      MAX_POSTINGS)
+from . import memory
 from .llm import get_model, structured_call
 from .models import BatchAnalysis, BriefDraft, Insight, MarketBrief, ParsedRequest, SearchPlan
 from .prompts import (ANALYSE_SYSTEM, BRIEF_SYSTEM, FETCH_SYSTEM, INTAKE_SYSTEM, PLAN_SYSTEM)
@@ -75,6 +76,10 @@ def route_after_intake(state: ScoutState) -> str:
 # ---------------------------------------------------------------- plan
 def plan_search(state: ScoutState) -> dict:
     p = state["parsed"]
+    cached = memory.recall_plan(p["role"], p["location"])
+    if cached:   # self-learning: a plan that worked before, so no planning LLM call
+        return {"plan": cached, "retries": 0, "postings": [],
+                "notes": ["Memory: reused a search plan learned from an earlier run (skipped 1 LLM call)."]}
     user = json.dumps({k: p.get(k) for k in ("role", "location", "country_code", "seniority",
                                               "remote_preference")})
     plan = structured_call(SearchPlan, PLAN_SYSTEM, user).model_dump()
@@ -110,6 +115,8 @@ def approve_plan(state: ScoutState) -> dict:
     if isinstance(decision, dict) and decision.get("title_variants"):
         plan["title_variants"] = [v.strip() for v in decision["title_variants"] if v.strip()][:5]
         notes.append(f"User edited title variants to: {plan['title_variants']}")
+        memory.save_plan(state["parsed"]["role"], state["parsed"]["location"], plan)   # learn from the edit
+        notes.append("Memory: saved your edited plan for next time.")
     return {"plan": plan, "notes": notes}
 
 
@@ -191,18 +198,28 @@ def route_after_fetch(state: ScoutState):
 
 # ---------------------------------------------------------------- analysis (parallel via Send)
 def analyse_batch(inp: BatchInput) -> dict:
-    batch = inp["batch"]
-    text = "\n\n".join(f"[id={p['id']}] {p['title']} @ {p['company']} ({p['location']})\n{p['description']}"
-                       for p in batch)
-    system = ANALYSE_SYSTEM.format(role=inp["role"], location=inp["location"])
-    try:
-        out = structured_call(BatchAnalysis, system, text)
-        valid = {p["id"] for p in batch}
-        tags = [t.model_dump() for t in out.postings if t.id in valid]
-        return {"batch_results": [{"batch_idx": inp["batch_idx"], "tags": tags}]}
-    except RuntimeError as e:
-        return {"batch_results": [{"batch_idx": inp["batch_idx"], "tags": []}],
-                "notes": [f"Batch {inp['batch_idx']} ({len(batch)} postings) failed analysis and was excluded: {e}"]}
+    batch, role = inp["batch"], inp["role"]
+    cached = memory.recall_tags(role, [p["id"] for p in batch])     # self-learning: postings already read
+    todo = [p for p in batch if str(p["id"]) not in cached]
+    tags, notes = list(cached.values()), []
+    if cached:
+        notes.append(f"Memory: reused tags for {len(cached)} of {len(batch)} postings (no LLM tokens spent on them).")
+    if todo:
+        text = "\n\n".join(f"[id={p['id']}] {p['title']} @ {p['company']} ({p['location']})\n{p['description']}"
+                           for p in todo)
+        system = ANALYSE_SYSTEM.format(role=role, location=inp["location"])
+        try:
+            out = structured_call(BatchAnalysis, system, text)
+            valid = {p["id"] for p in todo}
+            fresh = [t.model_dump() for t in out.postings if t.id in valid]
+            memory.save_tags(role, {str(t["id"]): t for t in fresh})
+            tags += fresh
+        except RuntimeError as e:
+            notes.append(f"Batch {inp['batch_idx']} ({len(todo)} postings) failed analysis and was excluded: {e}")
+    res = {"batch_results": [{"batch_idx": inp["batch_idx"], "tags": tags}]}
+    if notes:
+        res["notes"] = notes
+    return res
 
 
 def aggregate(state: ScoutState) -> dict:
@@ -263,6 +280,8 @@ def write_brief(state: ScoutState) -> dict:
                    "postings_analysed": s["n_analysed"], "postings_relevant": s["n_relevant"],
                    "retries_used": s["retries_used"], "search_calls": state.get("fetch_log", []),
                    "assumptions": state.get("notes", [])})
+    if s["n_relevant"] >= state["plan"]["min_relevant"]:
+        memory.save_plan(p["role"], p["location"], state["plan"])   # this plan worked: remember it
     from .render import to_markdown
     b = brief.model_dump()
     return {"brief": b, "brief_md": to_markdown(b)}

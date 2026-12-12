@@ -120,6 +120,7 @@ function Trust({ rn, pay }) {
 
 function Brief({ b, s, md, onAgain }) {
   const r = b.recommendations, pay = s.pay || {}, rec = s.recency || {}, rn = b.run_notes;
+  const mem = (rn.assumptions || []).filter((a) => a.startsWith("Memory:"));
   const skills = (s.skills || []).slice(0, 10), max = Math.max(1, ...skills.map((x) => x.pct));
   return (
     <section className="brief">
@@ -141,6 +142,7 @@ function Brief({ b, s, md, onAgain }) {
             {rn.assumptions.map((a, i) => <li key={"a" + i}>{a}</li>)}</ul></details>
         </div>
         <aside>
+          {mem.length > 0 && <div className="learn"><b>🧠 Self-learning: cheaper than the last run</b>{mem.map((m, i) => <p key={i}>{m.replace("Memory: ", "")}</p>)}</div>}
           <Funnel rn={rn} pay={pay} />
           <h3>Recommendation</h3>
           <div className="card"><p><b>Job title: </b>{r.suggested_title}</p><p><b>Salary band: </b>{r.salary_band}</p><p><b>Lead the ad with: </b>{r.top_skills.join(", ") || "n/a"}</p></div>
