@@ -33,7 +33,7 @@ For EVERY posting id given, return exactly one entry with:
   (PostgreSQL not Postgres, JavaScript not JS, Power BI, Excel, Python, SQL...).
 Do not invent ids and do not skip any."""
 
-BRIEF_SYSTEM = """You write a talent-market brief for a client-facing customer success manager.
+BRIEF_SYSTEM = """You write a talent-market brief about ONE role in ONE location, given as "role" and "location" in the input, for a customer success manager to hand to an employer client. Name that exact role and location in the summary and insights; never substitute a different role. suggested_title must be a market variant of the requested role.
 You receive computed statistics as JSON. RULES:
 - Use ONLY numbers present in the statistics. Never invent or recompute figures.
 - Write 4-6 insights across demand, compensation and skills. For each, set n_postings to the

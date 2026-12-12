@@ -1,0 +1,81 @@
+{
+  "role": "Data Analyst",
+  "location": "Bangalore",
+  "summary": "The Data Analyst role in Bangalore shows steady demand with 29 relevant postings analyzed, many of which are very recent (58.6% posted in the last 7 days). Compensation data is limited but indicates median annual salaries around INR 1,450,000. Key skills include SQL, Python, and Data Analytics, reflecting industry preferences. Employer concentration is relatively low, indicating diverse hiring activity.",
+  "insights": [
+    {
+      "statement": "There are 29 relevant job postings for Data Analysts in Bangalore, with 58.6% posted in the last 7 days, indicating strong and recent market demand.",
+      "category": "demand",
+      "n_postings": 29,
+      "confidence": "Medium",
+      "confidence_reason": "29 postings (10-29)"
+    },
+    {
+      "statement": "The median annual salary for Data Analysts in Bangalore is INR 1,450,000 based on 3 postings disclosing pay; however, the sample size is small.",
+      "category": "compensation",
+      "n_postings": 3,
+      "confidence": "Low",
+      "confidence_reason": "only 3 postings (<10)"
+    },
+    {
+      "statement": "SQL is the most frequently requested skill, appearing in 5 postings (17.2%), followed by Python and Data Analytics at 13.8% each.",
+      "category": "skills",
+      "n_postings": 5,
+      "confidence": "Low",
+      "confidence_reason": "only 5 postings (<10)"
+    },
+    {
+      "statement": "Data Automation appears in 3 postings (10.3%), indicating a notable focus on automating data processes for this role.",
+      "category": "skills",
+      "n_postings": 3,
+      "confidence": "Low",
+      "confidence_reason": "only 3 postings (<10)"
+    },
+    {
+      "statement": "Top employers include Labcorp, Euromonitor, and Eurofins GSC IT DC, each with 2 postings, suggesting moderate employer concentration.",
+      "category": "other",
+      "n_postings": 6,
+      "confidence": "Low",
+      "confidence_reason": "only 6 postings (<10)"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "Data Analyst",
+    "salary_band": "Insufficient pay data: only 3 relevant postings disclose a salary. Do not quote a band to the client.",
+    "top_skills": [
+      "SQL",
+      "Python",
+      "Data Analytics",
+      "Data Automation",
+      "Data Modelling",
+      "Data Science",
+      "ETL",
+      "Artificial Intelligence"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Moderate demand with a variety of employers and recent postings, but limited pay disclosure and moderate employer posting concentration suggest competitive conditions for hiring."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_fetched": 62,
+    "postings_analysed": 62,
+    "postings_relevant": 29,
+    "retries_used": 0,
+    "search_calls": [
+      "search_jobs(what='Data Analyst', where='Bangalore', days=30) -> 100 postings (total available 209)",
+      "search_jobs(what='Business Data Analyst', where='Bangalore', days=30) -> 53 postings (total available 53)",
+      "search_jobs(what='Senior Data Analyst', where='Bangalore', days=30) -> 19 postings (total available 19)",
+      "search_jobs(what='Junior Data Analyst', where='Bangalore', days=30) -> 3 postings (total available 3)",
+      "search_jobs(what='Data Analytics Specialist', where='Bangalore', days=30) -> 8 postings (total available 8)",
+      "title pre-filter dropped 96 of 183 fetched postings"
+    ],
+    "assumptions": [
+      "Assumption: Country code inferred as 'in' for Bangalore",
+      "Assumption: Seniority level not specified; assumed any level",
+      "Assumption: Remote preference not specified; assumed any",
+      "Assumption: Currency not specified; assumed any"
+    ]
+  }
+}

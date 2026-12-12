@@ -8,6 +8,7 @@ from pathlib import Path
 from langgraph.types import Command
 
 from scout.graph import build_graph
+from scout.preflight import check
 
 
 def pending_interrupts(graph, config):
@@ -48,6 +49,7 @@ if __name__ == "__main__":
     ap.add_argument("--approve-plan", action="store_true", help="pause to approve/edit the search plan")
     ap.add_argument("--out", help="folder to save brief.json / brief.md / questions.json")
     a = ap.parse_args()
+    check()
     out = a.out or "samples/" + re.sub(r"[^a-z0-9]+", "-", a.request.lower()).strip("-")
     v = run(a.request, a.approve_plan, out_dir=out)
     print("\n" + v["brief_md"])

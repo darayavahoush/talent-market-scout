@@ -1,3 +1,4 @@
+import os
 import sys
 import time
 
@@ -7,7 +8,12 @@ from .config import FALLBACK_MODEL, PRIMARY_MODEL
 
 
 def get_model(name: str | None = None):
-    return init_chat_model(name or PRIMARY_MODEL)
+    name = name or PRIMARY_MODEL
+    if name.startswith("azure_openai:"):
+        from langchain_openai import AzureChatOpenAI
+        return AzureChatOpenAI(azure_deployment=name.split(":", 1)[1],
+                               api_version=os.getenv("AZURE_OPENAI_API_VERSION", "2024-10-21"))
+    return init_chat_model(name)
 
 
 def structured_call(schema, system: str, user: str, tries: int = 2):

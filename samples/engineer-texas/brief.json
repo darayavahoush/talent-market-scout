@@ -1,0 +1,90 @@
+{
+  "role": "ai engineer",
+  "location": "Texas",
+  "summary": "The role of AI Engineer in Texas is in demand, with 172 relevant job postings and a majority of positions advertised within the last week. The median annual salary is $179,550 based on pay data from 28 postings, indicating competitive compensation. Key skills include AI, Machine Learning, Generative AI, and Software Engineering, with AI featured in 32% of postings.",
+  "insights": [
+    {
+      "statement": "There are 172 relevant AI Engineer job postings in Texas, indicating strong demand for this role.",
+      "category": "demand",
+      "n_postings": 172,
+      "confidence": "High",
+      "confidence_reason": "172 postings (>=30)"
+    },
+    {
+      "statement": "The median salary for AI Engineers in Texas is $179,550 per year, based on pay data from 28 postings, showing competitive compensation in this market.",
+      "category": "compensation",
+      "n_postings": 28,
+      "confidence": "Medium",
+      "confidence_reason": "28 postings (10-29)"
+    },
+    {
+      "statement": "AI is a core skill requested in 32% of AI Engineer postings, with 55 postings citing it as a requirement.",
+      "category": "skills",
+      "n_postings": 55,
+      "confidence": "High",
+      "confidence_reason": "55 postings (>=30)"
+    },
+    {
+      "statement": "Machine Learning is featured in 21.5% of AI Engineer postings (37 postings), underscoring its importance for the role.",
+      "category": "skills",
+      "n_postings": 37,
+      "confidence": "High",
+      "confidence_reason": "37 postings (>=30)"
+    },
+    {
+      "statement": "Generative AI skills appear in 17.4% of postings (30 postings), highlighting the emphasis on advanced AI techniques.",
+      "category": "skills",
+      "n_postings": 30,
+      "confidence": "High",
+      "confidence_reason": "30 postings (>=30)"
+    },
+    {
+      "statement": "Software Engineering skills are mentioned in 12.8% of postings (22 postings), reflecting the need for solid coding abilities alongside AI expertise.",
+      "category": "skills",
+      "n_postings": 22,
+      "confidence": "Medium",
+      "confidence_reason": "22 postings (10-29)"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "AI Engineer",
+    "salary_band": "USD 137,750-190,000 per year (middle 50% of 28 postings with disclosed pay; median 179,550)",
+    "top_skills": [
+      "AI",
+      "Machine Learning",
+      "Generative AI",
+      "Artificial Intelligence",
+      "Software Engineering",
+      "Python",
+      "Agentic AI",
+      "Data Engineering"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "With 172 postings, major employers like Deloitte and IBM, and recent listings (median age 2.6 days), demand is high relative to available compensation data, making this a competitive market for AI Engineers in Texas."
+  },
+  "run_notes": {
+    "questions_and_answers": [
+      {
+        "question": "What specific type of engineer are you looking for? For example, software engineer, mechanical engineer, civil engineer, etc.",
+        "answer": "ai engineer"
+      }
+    ],
+    "postings_fetched": 223,
+    "postings_analysed": 223,
+    "postings_relevant": 172,
+    "retries_used": 0,
+    "search_calls": [
+      "search_jobs(what='ai engineer', where='Texas', days=30) -> 100 postings (total available 2094)",
+      "search_jobs(what='Artificial Intelligence Engineer', where='Texas', days=30) -> 100 postings (total available 128)",
+      "search_jobs(what='Machine Learning Engineer', where='Texas', days=30) -> 100 postings (total available 260)",
+      "search_jobs(what='Senior AI Engineer', where='Texas', days=30) -> 100 postings (total available 154)",
+      "search_jobs(what='Lead AI Engineer', where='Texas', days=30) -> 100 postings (total available 162)",
+      "title pre-filter dropped 208 of 500 fetched postings"
+    ],
+    "assumptions": [
+      "Assumption: The location 'Texas' refers to the US state of Texas."
+    ]
+  }
+}

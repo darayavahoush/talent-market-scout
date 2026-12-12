@@ -132,7 +132,7 @@ def fetch(state: ScoutState) -> dict:
     if not calls:
         calls = [{"what": v} for v in plan["title_variants"][:3]]
     calls = calls[:5]
-    per_call = max(50, min(150, plan["target_postings"] // max(1, len(calls))))
+    per_call = 100   # two pages per title variant; MAX_POSTINGS still caps the total
 
     new, errors = [], 0
     for args in calls:
@@ -242,7 +242,7 @@ def write_brief(state: ScoutState) -> dict:
             outlook_reason="Unverified: no postings to base a rating on.")
     else:
         try:
-            draft = structured_call(BriefDraft, BRIEF_SYSTEM, json.dumps(s))
+            draft = structured_call(BriefDraft, BRIEF_SYSTEM, json.dumps({"role": p["role"], "location": p["location"], "statistics": s}))
         except RuntimeError:
             draft = _fallback_draft(p["role"], p["location"], s)
 
