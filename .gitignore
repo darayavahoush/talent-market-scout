@@ -10,3 +10,4 @@ __pycache__/
 Joveo*
 .scout_memory.db
 frontend/node_modules
+.vercel

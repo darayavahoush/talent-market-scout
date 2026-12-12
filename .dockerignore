@@ -1,0 +1,10 @@
+.venv
+.env
+.env.local
+.git
+.vercel
+frontend/node_modules
+__pycache__
+*.pyc
+.scout_memory.db
+patch_*.py
