@@ -117,3 +117,6 @@ def resume(rid: str, body: ResumeBody):
 @app.get("/")
 def index():
     return FileResponse(WEB / "index.html")
+
+from fastapi.staticfiles import StaticFiles
+app.mount("/assets", StaticFiles(directory="web/assets"), name="assets")

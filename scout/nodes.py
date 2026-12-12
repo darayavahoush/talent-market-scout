@@ -249,6 +249,22 @@ def _fallback_draft(role: str, location: str, s: dict) -> BriefDraft:
         outlook_reason="LLM unavailable; default rating, not evidence-based.")
 
 
+def _grounded_n(insight, s: dict) -> int:
+    """Posting count for an insight, recomputed from stats. Skill insights use the WEAKEST skill
+    they mention, so a claim can never be tagged stronger than its evidence."""
+    cat, text = str(insight.category).lower(), insight.statement.lower()
+    cap = s["n_relevant"]
+    if any(w in cat for w in ("comp", "pay", "salary")):
+        return min(s["pay"]["n_with_pay"], cap)
+    hits = [x["postings"] for x in s["skills"]
+            if re.search(r"(?<![\w+#])" + re.escape(x["skill"].lower()) + r"(?![\w+#])", text)]
+    if hits:
+        return min(min(hits), cap)
+    if "demand" in cat:
+        return cap
+    return min(max(insight.n_postings, 0), cap)       # unknown kind: fall back to the old clamp
+
+
 def write_brief(state: ScoutState) -> dict:
     p, s = state["parsed"], state["stats"]
     if s["n_relevant"] == 0:
@@ -267,7 +283,7 @@ def write_brief(state: ScoutState) -> dict:
     top_skills = [k for k in draft.top_skills if k.lower() in allowed][:8] or [x["skill"] for x in s["skills"][:8]]
     insights = []
     for i in draft.insights:
-        n = min(max(i.n_postings, 0), s["n_relevant"])          # clamp: can't exceed what we analysed
+        n = _grounded_n(i, s)                                   # count comes from the stats, not the LLM
         conf, why = confidence_for(n, s["retries_used"])
         insights.append(Insight(statement=i.statement, category=i.category, n_postings=n,
                                 confidence=conf, confidence_reason=why))

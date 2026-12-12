@@ -1,0 +1,94 @@
+{
+  "role": "AI Engineer",
+  "location": "Delhi",
+  "summary": "The AI Engineer role in Delhi shows steady demand with 23 relevant postings recently, and a median salary of INR 1,300,000 based on 7 pay disclosures. Key skills in demand include AI and Machine Learning, with emerging interest in model deployment and deep learning. The job market outlook is competitive due to multiple employers posting roles and a healthy share of recent postings.",
+  "insights": [
+    {
+      "statement": "There are 23 relevant job postings for AI Engineers in Delhi, indicating steady demand in this location.",
+      "category": "demand",
+      "n_postings": 12,
+      "confidence": "Medium",
+      "confidence_reason": "12 postings (10-29)"
+    },
+    {
+      "statement": "The median annual salary for AI Engineers in Delhi is INR 1,300,000, based on 7 postings disclosing pay, indicating a competitive compensation level.",
+      "category": "compensation",
+      "n_postings": 7,
+      "confidence": "Low",
+      "confidence_reason": "only 7 postings (<10)"
+    },
+    {
+      "statement": "52.2% of postings mention AI as a required skill, showing it as the most in-demand skill for AI Engineers in Delhi.",
+      "category": "skills",
+      "n_postings": 12,
+      "confidence": "Medium",
+      "confidence_reason": "12 postings (10-29)"
+    },
+    {
+      "statement": "Machine Learning is a critical skill, appearing in 43.5% of the postings, underscoring its importance for candidates.",
+      "category": "skills",
+      "n_postings": 10,
+      "confidence": "Medium",
+      "confidence_reason": "10 postings (10-29)"
+    },
+    {
+      "statement": "Model Deployment is mentioned in 17.4% of postings, reflecting its growing relevance in the AI Engineer role.",
+      "category": "skills",
+      "n_postings": 4,
+      "confidence": "Low",
+      "confidence_reason": "only 4 postings (<10)"
+    },
+    {
+      "statement": "While the number of postings with pay data is modest (7), it provides a reliable benchmark for compensation trends in this market.",
+      "category": "other",
+      "n_postings": 7,
+      "confidence": "Low",
+      "confidence_reason": "only 7 postings (<10)"
+    }
+  ],
+  "recommendations": {
+    "suggested_title": "AI Engineer",
+    "salary_band": "INR 1,125,000-1,900,000 per year (middle 50% of 7 postings with disclosed pay; median 1,300,000)",
+    "top_skills": [
+      "AI",
+      "Machine Learning",
+      "Model Deployment",
+      "Deep Learning",
+      "Model Training",
+      "Applied AI",
+      "Automation",
+      "MLOps"
+    ]
+  },
+  "hiring_outlook": {
+    "rating": "Competitive",
+    "reason": "Multiple active employers and a substantial share of recent postings, combined with moderate salary transparency, suggest a competitive market for AI Engineers in Delhi."
+  },
+  "run_notes": {
+    "questions_and_answers": [],
+    "postings_fetched": 40,
+    "postings_analysed": 40,
+    "postings_relevant": 23,
+    "retries_used": 1,
+    "search_calls": [
+      "search_jobs(what='AI Engineer', where='Delhi', days=30) -> 41 postings (total available 41)",
+      "search_jobs(what='Artificial Intelligence Engineer', where='Delhi', days=30) -> 2 postings (total available 2)",
+      "search_jobs(what='Machine Learning Engineer', where='Delhi', days=30) -> 4 postings (total available 4)",
+      "search_jobs(what='Senior AI Engineer', where='Delhi', days=30) -> 1 postings (total available 1)",
+      "search_jobs(what='Lead AI Engineer', where='Delhi', days=30) -> 5 postings (total available 5)",
+      "title pre-filter dropped 28 of 53 fetched postings",
+      "search_jobs(what='AI Engineer', where='Delhi', days=60) -> 56 postings (total available 56)",
+      "search_jobs(what='Artificial Intelligence Engineer', where='Delhi', days=60) -> 2 postings (total available 2)",
+      "search_jobs(what='Machine Learning Engineer', where='Delhi', days=60) -> 8 postings (total available 8)",
+      "search_jobs(what='Senior AI Engineer', where='Delhi', days=60) -> 5 postings (total available 5)",
+      "search_jobs(what='Lead AI Engineer', where='Delhi', days=60) -> 7 postings (total available 7)",
+      "title pre-filter dropped 18 of 78 fetched postings"
+    ],
+    "assumptions": [
+      "Assumption: Country inferred as India from location 'Delhi'",
+      "Memory: reused a search plan learned from an earlier run (skipped 1 LLM call).",
+      "Only 16 relevant-looking postings (wanted 20); broadened search (retry 1/2).",
+      "Memory: reused tags for 40 of 40 postings (no LLM tokens spent on them)."
+    ]
+  }
+}
