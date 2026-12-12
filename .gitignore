@@ -8,3 +8,5 @@ __pycache__/
 # never commit the assessment document
 *.pdf
 Joveo*
+.scout_memory.db
+frontend/node_modules
