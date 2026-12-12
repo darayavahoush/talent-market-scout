@@ -2,10 +2,11 @@ from langgraph.checkpoint.memory import MemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from . import nodes as n
+from .memory import STORE
 from .state import ScoutState
 
 
-def build_graph(checkpointer=None):
+def build_graph(checkpointer=None, store=None):
     g = StateGraph(ScoutState)
     for name, fn in [("intake", n.intake), ("clarify", n.clarify), ("plan_search", n.plan_search),
                      ("approve_plan", n.approve_plan), ("fetch", n.fetch), ("broaden", n.broaden),
@@ -23,4 +24,4 @@ def build_graph(checkpointer=None):
     g.add_edge("analyse_batch", "aggregate")                                             # fan-in
     g.add_edge("aggregate", "write_brief")
     g.add_edge("write_brief", END)
-    return g.compile(checkpointer=checkpointer or MemorySaver())
+    return g.compile(checkpointer=checkpointer or MemorySaver(), store=store or STORE)
