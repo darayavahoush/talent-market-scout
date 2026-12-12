@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import About from "./About.jsx";
 import { Sky, Cloud, Pine, RoundTree, Tuft, Flower, Scout, Fox, JobCard } from "./parts.jsx";
 
 const STOPS = ["Understand", "Plan", "Fetch", "Read", "Brief"];
@@ -171,6 +172,8 @@ export default function App() {
   const [phase, setPhase] = useState("idle"), [stop, setStop] = useState(0), [done, setDone] = useState(-1);
   const [say, setSay] = useState("Tell the scout what you need."), [log, setLog] = useState([]);
   const [pause, setPause] = useState(null), [err, setErr] = useState(""), [res, setRes] = useState(null);
+  const [view, setView] = useState(location.hash === "#how" ? "about" : "scout");
+  const go = (v) => { setView(v); location.hash = v === "about" ? "how" : ""; window.scrollTo(0, 0); };
   const runId = useRef(null), top = useRef(null);
 
   const onEvent = (ev) => {
@@ -200,6 +203,8 @@ export default function App() {
 
   return (
     <div className="wrap" ref={top}>
+      <nav className="nav"><b>🧭 Scout</b><span><button className={view === "scout" ? "on" : ""} onClick={() => go("scout")}>Scout a role</button><button className={view === "about" ? "on" : ""} onClick={() => go("about")}>How it works</button></span></nav>
+      {view === "about" ? <About onStart={() => go("scout")} /> : (<>
       <div className="hero">
         <Scene stop={phase === "idle" ? 0 : stop} paused={phase !== "running"} />
         <div className="tag"><h1>Talent Market Scout</h1><p>An agent that scouts live job postings so you don't have to.</p></div>
@@ -218,6 +223,7 @@ export default function App() {
       {pause && <Pause p={pause} onResume={resume} />}
       {log.length > 0 && <Notes log={log} />}
       {res && <Brief b={res.brief} s={res.stats || {}} md={res.brief_md} onAgain={() => { setPhase("idle"); setRes(null); top.current.scrollIntoView({ behavior: "smooth" }); }} />}
+    </>)}
     </div>
   );
 }
