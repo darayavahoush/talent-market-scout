@@ -1,3 +1,4 @@
+import Icon from "./icons.jsx";
 import { useRef, useState } from "react";
 import About from "./About.jsx";
 const API = import.meta.env.VITE_API_BASE || "";
@@ -60,11 +61,11 @@ function Pause({ p, onResume }) {
   return (
     <form className="sheet" onSubmit={submit}>
       {p.type === "clarify" ? (<>
-        <h2>🦊 Before I search, a few questions</h2><p>Short answers are fine.</p>
+        <h2><Icon name="fox" size="1.2em"/> Before I search, a few questions</h2><p>Short answers are fine.</p>
         {p.questions.map((q, i) => (<label key={i}>{q}<input required autoFocus={i === 0} value={vals[i]} onChange={(e) => set(i, e.target.value)} style={{ width: "100%", marginTop: 6 }} /></label>))}
         <button className="go">Send answers</button>
       </>) : (<>
-        <h2>🗺️ Here is the search plan</h2><p>Edit the job titles if you want, then run it.</p>
+        <h2><Icon name="map" size="1.2em"/> Here is the search plan</h2><p>Edit the job titles if you want, then run it.</p>
         <dl><dt>Where</dt><dd>{p.plan.where} ({p.plan.country_code})</dd><dt>Postings from the last</dt><dd>{p.plan.max_days_old} days</dd><dt>Wants at least</dt><dd>{p.plan.min_relevant} relevant postings</dd></dl>
         <label>Job titles, separated by commas<textarea rows={2} value={vals[0]} onChange={(e) => set(0, e.target.value)} style={{ width: "100%", marginTop: 6 }} /></label>
         <button className="go">Run this plan</button>
@@ -117,7 +118,7 @@ function Trust({ rn, pay }) {
     [rn.retries_used === 0, rn.retries_used ? `Search widened ${rn.retries_used} time(s)` : "No widening needed", "Widening adds older postings, so confidence is capped at Medium."],
   ];
   return (<><h3>Can you trust this brief?</h3><ul className="trust">{rows.map(([ok, a, b]) => (
-    <li key={a} data-ok={ok}><i>{ok ? "✓" : "!"}</i><div><b>{a}</b><small>{b}</small></div></li>))}</ul></>);
+    <li key={a} data-ok={ok}><i>{ok ? <Icon name="check"/> : <Icon name="alert"/>}</i><div><b>{a}</b><small>{b}</small></div></li>))}</ul></>);
 }
 
 function Brief({ b, s, md, onAgain }) {
@@ -144,7 +145,7 @@ function Brief({ b, s, md, onAgain }) {
             {rn.assumptions.map((a, i) => <li key={"a" + i}>{a}</li>)}</ul></details>
         </div>
         <aside>
-          {mem.length > 0 && <div className="learn"><b>🧠 Self-learning: cheaper than the last run</b>{mem.map((m, i) => <p key={i}>{m.replace("Memory: ", "")}</p>)}</div>}
+          {mem.length > 0 && <div className="learn"><b><Icon name="brain"/> Self-learning: cheaper than the last run</b>{mem.map((m, i) => <p key={i}>{m.replace("Memory: ", "")}</p>)}</div>}
           <Funnel rn={rn} pay={pay} />
           <h3>Recommendation</h3>
           <div className="card"><p><b>Job title: </b>{r.suggested_title}</p><p><b>Salary band: </b>{r.salary_band}</p><p><b>Lead the ad with: </b>{r.top_skills.join(", ") || "n/a"}</p></div>
@@ -204,7 +205,7 @@ export default function App() {
 
   return (
     <div className="wrap" ref={top}>
-      <nav className="nav"><b>🧭 Scout</b><span><button className={view === "scout" ? "on" : ""} onClick={() => go("scout")}>Scout a role</button><button className={view === "about" ? "on" : ""} onClick={() => go("about")}>How it works</button></span></nav>
+      <nav className="nav"><b><Icon name="compass"/> Scout</b><span><button className={view === "scout" ? "on" : ""} onClick={() => go("scout")}>Scout a role</button><button className={view === "about" ? "on" : ""} onClick={() => go("about")}>How it works</button></span></nav>
       {view === "about" ? <About onStart={() => go("scout")} /> : (<>
       <div className="hero">
         <Scene stop={phase === "idle" ? 0 : stop} paused={phase !== "running"} />
