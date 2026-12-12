@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import About from "./About.jsx";
+const API = import.meta.env.VITE_API_BASE || "";
 import { Sky, Cloud, Pine, RoundTree, Tuft, Flower, Scout, Fox, JobCard } from "./parts.jsx";
 
 const STOPS = ["Understand", "Plan", "Fetch", "Read", "Brief"];
@@ -191,13 +192,13 @@ export default function App() {
     if (!role.trim() || !loc.trim()) return setSay("Fill in both the role and the place.");
     setPhase("running"); setErr(""); setPause(null); setRes(null); setLog([]); setStop(0); setDone(-1); setSay(WORKING[0]);
     try {
-      runId.current = (await (await fetch("/api/runs", { method: "POST" })).json()).id;
-      await stream(`/api/runs/${runId.current}/start`, { request: `${role.trim()}, ${loc.trim()}`, approve_plan: approve }, onEvent);
+      runId.current = (await (await fetch(`${API}/api/runs`, { method: "POST" })).json()).id;
+      await stream(`${API}/api/runs/${runId.current}/start`, { request: `${role.trim()}, ${loc.trim()}`, approve_plan: approve }, onEvent);
     } catch (x) { setPhase("idle"); setErr(x.message); }
   };
   const resume = async (value) => {
     setPause(null); setPhase("running"); setSay("Picking up where it left off…");
-    try { await stream(`/api/runs/${runId.current}/resume`, { value }, onEvent); } catch (x) { setPhase("idle"); setErr(x.message); }
+    try { await stream(`${API}/api/runs/${runId.current}/resume`, { value }, onEvent); } catch (x) { setPhase("idle"); setErr(x.message); }
   };
   const state = (i) => (phase === "done" || i <= done ? "done" : i === stop && phase === "paused" ? "paused" : i === stop && phase === "running" ? "active" : "idle");
 

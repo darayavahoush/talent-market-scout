@@ -21,15 +21,46 @@ const LIMITS = [
   "Adzuna's index is not every job on the internet. Coverage varies by country.",
 ];
 
+import { f, st } from "./util";
+import { Sky, Cloud, Pine, Flower, Scout, Fox, JobCard } from "./parts.jsx";
+
+const ART = [
+  () => <g><rect x="18" y="20" width="78" height="42" rx="14" style={f("paper")} /><path d="M34 60 l-6 16 l22 -16z" style={f("paper")} />{[38, 54, 70].map((x) => <circle key={x} cx={x} cy="41" r="4.5" style={f("dark")} />)}<rect x="66" y="64" width="76" height="38" rx="14" style={f("coral")} /><text x="104" y="92" textAnchor="middle" fontSize="28" fontWeight="800" fill="#fff">?</text></g>,
+  () => <g><path d="M20 30 L60 20 L100 32 L140 22 V100 L100 110 L60 98 L20 108z" style={f("paper")} /><path d="M30 90 Q60 40 90 72 T130 42" style={st("coral", 3, { strokeDasharray: "6 6" })} /><circle cx="130" cy="42" r="8" style={f("marigold")} /><path d="M126 38l8 8M134 38l-8 8" style={st("dark", 2)} /></g>,
+  () => <g><JobCard x={52} y={34} r={-10} s={.7} /><JobCard x={84} y={26} r={8} s={.7} tone="teal" delay={.6} /><JobCard x={114} y={40} r={-4} s={.6} tone="marigold" delay={1.2} /><path d="M32 78 H128 L118 108 H42z" style={f("wood")} /><path d="M32 78 H128" style={st("wood-dark", 4)} /><path d="M60 80 L64 106 M80 80 V106 M100 80 L96 106" style={st("wood-dark", 2)} /></g>,
+  () => <g><path d="M112 42 A34 34 0 1 0 118 80" style={st("teal", 8)} /><path d="M98 30 L118 40 L102 56z" style={f("teal")} /><text x="80" y="72" textAnchor="middle" fontSize="26" fontWeight="800" fill="var(--c-snow)">2×</text></g>,
+  () => <g>{[0, 1, 2].map((i) => <g key={i}><rect x={18 + i * 46} y="18" width="40" height="64" rx="6" style={f("paper")} /><rect x={24 + i * 46} y="28" width="28" height="5" rx="2" style={f("stone")} /><rect x={24 + i * 46} y="40" width="20" height="5" rx="2" style={f("stone")} /><circle cx={38 + i * 46} cy="98" r="10" style={f("teal")} /><path d={`M${33 + i * 46} 98 l4 4 l8 -8`} style={st("snow", 3)} /></g>)}</g>,
+  () => <g><rect x="22" y="18" width="116" height="86" rx="6" style={st("wood-dark", 6)} />{[[0, 1, 2, 5, 6], [0, 3, 4, 5], [1, 2, 5, 6, 7]].map((r, i) => <g key={i}><path d={`M28 ${40 + i * 22} H132`} style={st("wood", 2)} />{r.map((x) => <circle key={x} cx={36 + x * 13} cy={40 + i * 22} r="6" style={f(i === 1 ? "marigold" : "coral")} />)}</g>)}</g>,
+  () => <g><rect x="38" y="12" width="84" height="96" rx="8" style={f("paper")} /><rect x="52" y="24" width="56" height="6" rx="3" style={f("stone")} /><rect x="52" y="36" width="38" height="6" rx="3" style={f("stone")} /><rect x="54" y="78" width="14" height="20" style={f("teal")} /><rect x="74" y="64" width="14" height="34" style={f("coral")} /><rect x="94" y="52" width="14" height="46" style={f("marigold")} /><circle cx="116" cy="102" r="12" style={f("coral")} /><path d="M110 102 l4 4 l8 -8" style={st("snow", 3)} /></g>,
+];
+function Tile({ i }) {
+  const A = ART[i];
+  return <svg viewBox="0 0 160 120" className="tile" role="img" aria-label={STEPS[i][1]}><rect width="160" height="120" rx="18" style={{ fill: "var(--c-sky-b)", opacity: .55 }} /><A /></svg>;
+}
+function Banner() {
+  return (
+    <div className="hero banner"><svg viewBox="0 0 600 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The scout and fox on a trail">
+      <Sky id="ab" w={600} h={230} sunX={510} sunY={70} r={34} /><Cloud x={120} y={70} s={.8} /><Cloud x={380} y={50} s={.6} />
+      <path d="M0 150 Q120 100 250 145 T480 135 T600 125 V230 H0z" style={{ fill: "var(--c-hill-3)" }} />
+      <path d="M0 185 Q160 150 330 180 T600 170 V230 H0z" style={{ fill: "var(--c-hill-2)" }} />
+      <Pine x={470} y={185} s={1} /><Pine x={505} y={190} s={.7} tone={2} /><Pine x={560} y={182} s={.9} />
+      <path d="M-10 212 Q200 186 330 202 T610 196" style={{ fill: "none", stroke: "var(--c-wood)", strokeWidth: 14, strokeLinecap: "round", opacity: .35 }} />
+      <Flower x={230} y={214} /><Flower x={330} y={218} c="marigold" />
+      <Scout x={150} y={214} s={.6} bob /><Fox x={92} y={216} s={.42} flip />
+      <JobCard x={250} y={80} r={-10} s={.7} /><JobCard x={300} y={60} r={8} s={.55} tone="teal" delay={.8} />
+    </svg><div className="tag"><h2>How Talent Market Scout works</h2></div></div>
+  );
+}
+
 export default function About({ onStart }) {
   return (
     <div className="about">
-      <h2>How Talent Market Scout works</h2>
+      <Banner />
       <p className="lede">Before a campaign, a client asks three things: how competitive is hiring for this role in this place, what should we pay, and which skills should the job ad lead with? Answering by hand takes hours and leaves no evidence. This agent answers in about a minute, and every number in its brief traces back to real postings.</p>
 
       <h3>The journey of one request</h3>
-      <div className="steps">{STEPS.map(([n, t, node, d]) => (
-        <article key={n}><span className="no">{n}</span><div><h4>{t} <code>{node}</code></h4><p>{d}</p></div></article>))}</div>
+      <div className="steps">{STEPS.map(([n, t, node, d], i) => (
+        <article key={n}><div className="art"><Tile i={i} /><span className="no">{n}</span></div><div><h4>{t} <code>{node}</code></h4><p>{d}</p></div></article>))}</div>
 
       <h3>Where the data comes from</h3>
       <p>There is no database of our own. The agent calls the Adzuna jobs API live, a search over listings collected from many job boards. The only things stored are a small local memory file (below) and the paused state of a run while it waits for you.</p>

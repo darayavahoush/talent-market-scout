@@ -120,3 +120,6 @@ def index():
 
 from fastapi.staticfiles import StaticFiles
 app.mount("/assets", StaticFiles(directory="web/assets"), name="assets")
+
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
