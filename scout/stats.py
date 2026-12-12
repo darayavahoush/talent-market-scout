@@ -7,6 +7,13 @@ from datetime import datetime, timezone
 from .tools import COUNTRY_CURRENCY
 
 ALIASES = {
+    "ai": "AI", "artificial intelligence": "AI", "a.i.": "AI",
+    "generative ai": "Generative AI", "gen ai": "Generative AI", "genai": "Generative AI",
+    "gen-ai": "Generative AI", "generative artificial intelligence": "Generative AI",
+    "llm": "LLMs", "llms": "LLMs", "large language models": "LLMs", "large language model": "LLMs",
+    "nlp": "NLP", "natural language processing": "NLP",
+    "ci/cd": "CI/CD", "ci cd": "CI/CD", "bi": "Business Intelligence",
+    "business intelligence": "Business Intelligence", "pyspark": "PySpark",
     "postgres": "PostgreSQL", "postgresql": "PostgreSQL", "postgre sql": "PostgreSQL",
     "js": "JavaScript", "javascript": "JavaScript", "ecmascript": "JavaScript",
     "ms excel": "Excel", "microsoft excel": "Excel", "advanced excel": "Excel", "excel": "Excel",
